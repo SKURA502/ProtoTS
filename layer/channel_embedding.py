@@ -57,6 +57,8 @@ class channel_embedding(nn.ModuleList):
         x[:,self.input_length:,-1]=-5
 
         for i in range(self.input_dim):
+            print("x.shape:", x.shape, "i:", i)
+            assert i < x.size(2)
             now_feature=torch.index_select(x,2,torch.tensor([i]).to(os.environ.get('device')))
             if i in self.class_feature:
                 now_feature=now_feature.long()

@@ -56,7 +56,7 @@ class MyData(data.Dataset):
         self.mean=[]
         self.train=train
         dataset = pd.read_csv(data_path,encoding="utf-8")
-        dataset.drop('Unnamed: 0', axis=1, inplace=True)
+        # dataset.drop('Unnamed: 0', axis=1, inplace=True)
         self.output=dataset['load'].values.reshape(-1,1).tolist()
         dataset.drop('load', axis=1, inplace=True)
         self.input=dataset.values.tolist()

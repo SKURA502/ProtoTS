@@ -10,7 +10,7 @@ class Backbone(nn.Module):
         self.mid_dim=mid_dim
         self.output_dim=output_dim
         self.dropout=dropout
-
+        
         if norm_type=='L':
             self.norm=nn.LayerNorm(self.input_dim)
         else:
