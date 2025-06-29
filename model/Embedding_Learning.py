@@ -5,7 +5,7 @@ from layer.backbone import Backbone
 from layer.channel_embedding import channel_embedding
 
 class Embedding_Learning(nn.Module):
-    def __init__(self,input_dim,mid_dim,ext_dim,output_dim,input_length,output_length,use_rev_in,num_blocks=2,dropout=0.1,norm_type='L'):
+    def __init__(self,input_dim,mid_dim,ext_dim,output_dim,input_length,output_length,use_rev_in,num_blocks=2,dropout=0.1,norm_type='L',bottle_neck=1):
 
         super(Embedding_Learning,self).__init__()
 
@@ -35,7 +35,7 @@ class Embedding_Learning(nn.Module):
             self.res_blocks.add_module(f"res_blocks{i}",Backbone(
             input_length=self.input_length+self.output_length,
             input_dim=self.mid_dim,
-            mid_dim=self.mid_dim,
+            mid_dim=int(self.mid_dim//bottle_neck),
             output_dim=self.mid_dim,
             dropout=self.dropout,
             norm_type=self.norm_type))
