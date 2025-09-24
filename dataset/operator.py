@@ -40,8 +40,8 @@ new_feature = ['lunar_year', 'lunar_month', 'lunar_day',
 
 new_dataset = dataset[new_feature]
 
-new_dataset.iloc[      : 106336].to_csv('dataset/LOF/Province.csv', encoding='UTF-8', index=False)
-new_dataset.iloc[106336: 212672].to_csv('dataset/LOF/QD.csv', encoding='UTF-8', index=False)
-new_dataset.iloc[212672: 323424].to_csv('dataset/LOF/DZ.csv', encoding='UTF-8', index=False)
-new_dataset.iloc[323424:       ].to_csv('dataset/LOF/ZB.csv', encoding='UTF-8', index=False)
+new_dataset.iloc[      : 106336].to_csv('dataset/LOF/PC.csv', encoding='UTF-8', index=False)
+new_dataset.iloc[106336: 212672].to_csv('dataset/LOF/RE.csv', encoding='UTF-8', index=False)
+new_dataset.iloc[212672: 323424].to_csv('dataset/LOF/EA.csv', encoding='UTF-8', index=False)
+new_dataset.iloc[323424:       ].to_csv('dataset/LOF/YC.csv', encoding='UTF-8', index=False)
 
