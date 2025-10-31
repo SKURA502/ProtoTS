@@ -135,6 +135,7 @@ def train_loop(
 
     best_val_mae = float('inf')
     patience_counter = 0
+    time_step = 0
 
     current_layer_num = 1
     current_lr = optimizer.param_groups[0]["lr"]
@@ -177,29 +178,28 @@ def train_loop(
             print(f"Prototype state saved at {checkpoint_path_prototype}")
         else:
             patience_counter += 1
-            if patience_counter >= 5:
-                print("Early stopping triggered.")
-                break
+            if patience_counter >= 5 and current_layer_num < prototype_layer_num:
+                model.load_state_dict(torch.load(checkpoint_path_model, map_location=device))
+                prototype_model.load_state_dict(torch.load(checkpoint_path_prototype, map_location=device))
+                step_mse, step_mae = evaluate_with_prototype(model, prototype_model, test_dataset, batch_size, device)
+                print(f"{current_layer_num} Layers Test Results -> MSE: {step_mse:.6f}, MAE: {step_mae:.6f}")
+                
+                
+                current_lr = 5e-4
+                optimizer = torch.optim.Adam(
+                    [{"params": prototype_model.parameters()}, {"params": model.parameters()}],
+                    lr=current_lr
+                )
 
-        if (epoch + 1) % lr_decay_step == 0:
+                current_layer_num += 1
+                prototype_model.prototype.add_prototype(device)
+
+                time_step = 0
+
+        time_step += 1
+
+        if time_step % lr_decay_step == 0:
             current_lr *= lr_decay_factor
-
-        if (epoch + 1) % 5 == 0 and current_layer_num < prototype_layer_num:
-            model.load_state_dict(torch.load(checkpoint_path_model, map_location=device))
-            prototype_model.load_state_dict(torch.load(checkpoint_path_prototype, map_location=device))
-            step_mse, step_mae = evaluate_with_prototype(model, prototype_model, test_dataset, batch_size, device)
-            print(f"{current_layer_num} Layers Test Results -> MSE: {step_mse:.6f}, MAE: {step_mae:.6f}")
-
-            
-            current_lr = 5e-4
-            optimizer = torch.optim.Adam(
-                [{"params": prototype_model.parameters()}, {"params": model.parameters()}],
-                lr=current_lr
-            )
-
-            current_layer_num += 1
-            prototype_model.prototype.add_prototype(device)
-
 
         optimizer.param_groups[0]["lr"] = current_lr
 

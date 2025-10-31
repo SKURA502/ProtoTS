@@ -11,7 +11,7 @@ echo $PYTHONPATH
 export CUDA_VISIBLE_DEVICES=3
 python ./exp/prototype_learning.py \
     --dataset ./dataset/LOF/PC.csv \
-    --epoch 30 \
+    --epoch 100 \
     --prototype_num 12 \
     --prototype_layer_num 3 \
     --prototype_split_num 3 \
