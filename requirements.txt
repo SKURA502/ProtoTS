@@ -1,0 +1,8 @@
+LunarCalendar==0.0.9
+matplotlib==3.10.7
+numpy==2.3.4
+pandas==2.3.3
+scikit_learn==1.7.2
+sxtwl==2.0.7
+torch==2.4.1+cu118
+tqdm==4.67.1

@@ -143,28 +143,28 @@ def train_loop(
     for epoch in range(num_epochs):
         print(f"[Epoch {epoch + 1}/{num_epochs}] Current LR = {optimizer.param_groups[0]['lr']:.6f}")
 
-        with tqdm(total=len(train_loader), desc="Training") as pbar:
-            for data, ans in train_loader:
-                data = data.to(device)
-                ans = ans.to(device)
+        # with tqdm(total=len(train_loader), desc="Training") as pbar:
+        for data, ans in train_loader:
+            data = data.to(device)
+            ans = ans.to(device)
 
-                _, embd = model(data)
-                pred_list, score = prototype_model(embd, data)
-                for i in range(current_layer_num):
-                    pred_list[i] = model.embeding.denorm(pred_list[i])
+            _, embd = model(data)
+            pred_list, score = prototype_model(embd, data)
+            for i in range(current_layer_num):
+                pred_list[i] = model.embeding.denorm(pred_list[i])
 
-                loss = train_loss(
-                    pred_list,
-                    ans.to(device),
-                    score[0]
-                )
+            loss = train_loss(
+                pred_list,
+                ans.to(device),
+                score[0]
+            )
 
-                optimizer.zero_grad()
-                loss.backward()
-                optimizer.step()
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
 
-                pbar.set_postfix(loss=f"{loss.item():.4f}")
-                pbar.update(1)
+                # pbar.set_postfix(loss=f"{loss.item():.4f}")
+                # pbar.update(1)
 
         _, val_mae = evaluate_with_prototype(model, prototype_model, val_dataset, batch_size, device)
         print(f"Validation MAE: {val_mae:.6f}")
@@ -187,13 +187,15 @@ def train_loop(
                 
                 current_lr = 5e-4
                 optimizer = torch.optim.Adam(
-                    [{"params": prototype_model.parameters()}, {"params": model.parameters()}],
+                    [{"params": prototype_model.parameters()}], # , {"params": model.parameters()}
                     lr=current_lr
                 )
 
                 current_layer_num += 1
                 prototype_model.prototype.add_prototype(device)
 
+                best_val_mae = float('inf')
+                patience_counter = 0
                 time_step = 0
 
         time_step += 1

@@ -83,17 +83,17 @@ def train_loop(
     for epoch in range(num_epochs):
         print(f"[Epoch {epoch+1}/{num_epochs}] Current LR = {optimizer.param_groups[0]['lr']:.6f}")
 
-        with tqdm(total=len(train_loader), desc="Training") as pbar:
-            for data, ans in train_loader:
-                prediction, _ = model(data.to(device))
-                loss = nn.L1Loss()(prediction, ans.to(device))
+        # with tqdm(total=len(train_loader), desc="Training") as pbar:
+        for data, ans in train_loader:
+            prediction, _ = model(data.to(device))
+            loss = nn.L1Loss()(prediction, ans.to(device))
 
-                optimizer.zero_grad()
-                loss.backward()
-                optimizer.step()
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
 
-                pbar.set_postfix(loss=f"{loss.item():.4f}")
-                pbar.update(1)
+                # pbar.set_postfix(loss=f"{loss.item():.4f}")
+                # pbar.update(1)
 
         _, val_mae = evaluate(model, val_dataset, batch_size, test_loss, device)
         print(f"Validation MAE: {val_mae:.6f}")

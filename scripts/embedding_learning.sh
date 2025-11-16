@@ -8,7 +8,8 @@ fi
 
 echo $PYTHONPATH
 
-export CUDA_VISIBLE_DEVICES=3
-python ./exp/embedding_learning.py \
+export CUDA_VISIBLE_DEVICES=4
+nohup python ./exp/embedding_learning.py \
     --dataset ./dataset/LOF/PC.csv \
-    --epoch 5
+    --epoch 40 \
+    > log/output_embedding.log 2>&1 &

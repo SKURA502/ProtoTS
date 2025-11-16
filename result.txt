@@ -1,4 +1,0 @@
-./checkpoint/embedding_learning/PC_OL96_IL384_L2_D0.3_EMB128.pth -> (MSE: 0.023377, MAE: 0.111847)
-./checkpoint/embedding_learning/PC_OL96_IL384_L2_D0.3_EMB128_BDP0.1.pth -> (MSE: 0.020288, MAE: 0.094935)
-./checkpoint/prototype_learning/prototype_learning/PC_OL96_IL384_L2_D0.3_EMB128.pth | ./checkpoint/prototype_learning/prototype_learning/PC_OL96_IL384_PN12.pth -> (MSE: 0.752136, MAE: 0.703117)
-./checkpoint/embedding_learning/PC_OL96_IL384_L2_D0.3_EMB128_BDP0.1.pth -> (MSE: 0.022690, MAE: 0.100009)
