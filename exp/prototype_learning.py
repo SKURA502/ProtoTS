@@ -209,9 +209,6 @@ def train_loop(
     final_mse, final_mae = evaluate_with_prototype(model, prototype_model, test_dataset, batch_size, device)
     print(f"Final Test Results -> MSE: {final_mse:.6f}, MAE: {final_mae:.6f}")
 
-    # with open('result.txt', 'a') as f:
-    #     f.write(f"{checkpoint_path_model} | {checkpoint_path_prototype} -> (MSE: {final_mse:.6f}, MAE: {final_mae:.6f})\n")
-
 def main():
     args = get_args()
 
@@ -221,6 +218,7 @@ def main():
 
     set_seed(0)
 
+    os.makedirs("./checkpoint/prototype_learning", exist_ok=True)
     model_filename = (
         f"{os.path.splitext(os.path.basename(args.dataset))[0]}_"
         f"OL{args.output_length}_"

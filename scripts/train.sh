@@ -5,9 +5,9 @@ if [[ ":$PYTHONPATH:" != *":$ROOT_DIR:"* ]]; then
     export PYTHONPATH="$ROOT_DIR:$PYTHONPATH"
 fi
 
-export CUDA_VISIBLE_DEVICES=0  
+export CUDA_VISIBLE_DEVICES=0
 
-DATASET_NAME="YC"       # RE, EA, PC, YC
+DATASET_NAME="PC"       # RE, EA, PC, YC
 BATCH_SIZE=16
 NUM_LAYER=4
 DROPOUT=0.5
@@ -24,7 +24,7 @@ EMBED_LOG="${LOG_DIR}/embedding_train.log"
 PROTO_LOG="${LOG_DIR}/prototype_train.log"
 
 
-python -u ./exp/embedding_learning.py \
+nohup python -u ./exp/embedding_learning.py \
     --dataset "./dataset/LOF/${DATASET_NAME}.csv" \
     --epoch ${EPOCHS_EMBED} \
     --batch_size ${BATCH_SIZE} \
@@ -33,7 +33,7 @@ python -u ./exp/embedding_learning.py \
     --embed_dim ${EMBED_DIM} \
     > "${EMBED_LOG}" 2>&1
 
-python -u ./exp/prototype_learning.py \
+nohup python -u ./exp/prototype_learning.py \
     --dataset "./dataset/LOF/${DATASET_NAME}.csv" \
     --epoch ${EPOCHS_PROTO} \
     --batch_size ${BATCH_SIZE} \

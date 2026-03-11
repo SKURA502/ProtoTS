@@ -116,9 +116,6 @@ def train_loop(
     final_mse, final_mae = evaluate(model, test_dataset, batch_size, test_loss, device)
     print(f"Final Test Results -> MSE: {final_mse:.6f}, MAE: {final_mae:.6f}")
 
-    with open('result.txt', 'a') as f:
-        f.write(f"{checkpoint_path} -> (MSE: {final_mse:.6f}, MAE: {final_mae:.6f})\n")
-
 def set_seed(seed: int = 0) -> None:
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
@@ -144,6 +141,7 @@ def main():
         f"EMB{args.embed_dim}_"
         f"BDP{args.bottle_dim_p}.pth"
     )
+    os.makedirs("./checkpoint/embedding_learning", exist_ok=True)
     checkpoint_path = os.path.join("./checkpoint/embedding_learning", filename)
     print("model will save to " + checkpoint_path)
 
