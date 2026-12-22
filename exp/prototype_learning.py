@@ -171,22 +171,26 @@ def train_loop(
             print(f"Prototype state saved at {checkpoint_path_prototype}")
         else:
             patience_counter += 1
-            if patience_counter >= 5 and current_layer_num < prototype_layer_num:
+            # A new layer needs a training epoch before we can restore its checkpoint.
+            if (
+                patience_counter >= 5
+                and current_layer_num < prototype_layer_num
+                and epoch + 1 < num_epochs
+            ):
                 model.load_state_dict(torch.load(checkpoint_path_model, map_location=device))
                 prototype_model.load_state_dict(torch.load(checkpoint_path_prototype, map_location=device))
                 step_mse, step_mae = evaluate_with_prototype(model, prototype_model, test_dataset, batch_size, device)
                 print(f"{current_layer_num} Layers Test Results -> MSE: {step_mse:.6f}, MAE: {step_mae:.6f}")
-                
-                
+
+                # Adam collects parameter references at construction time.
+                prototype_model.prototype.add_prototype(device)
+                current_layer_num += 1
+
                 current_lr = 2e-4
                 optimizer = torch.optim.Adam(
                     [{"params": prototype_model.parameters()}, {"params": model.parameters()}],
-                    # [{"params": prototype_model.parameters()}],
                     lr=current_lr
                 )
-
-                current_layer_num += 1
-                prototype_model.prototype.add_prototype(device)
 
                 best_val_mae = float('inf')
                 patience_counter = 0

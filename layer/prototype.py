@@ -179,19 +179,14 @@ class Prototype_Layer(nn.Module):
 
         curr_idx = 0
         for i in range(self.prototype_num[-1]):
-            noise = torch.randn_like(last_emb[i:i+1]) * 1e-3
-            if i in split_set:
-                new_emb_list.append(last_emb[i:i+1].repeat(self.split_num, 1) + noise)
-                new_val_list.append(last_val[i:i+1].repeat(self.split_num, 1, 1))
-                new_parent_map.extend([i] * self.split_num)
-                new_weight[curr_idx:curr_idx+self.split_num] = old_weight[i] 
-                curr_idx += self.split_num
-            else:
-                new_emb_list.append(last_emb[i:i+1] + noise)
-                new_val_list.append(last_val[i:i+1])
-                new_parent_map.append(i)
-                new_weight[curr_idx] = old_weight[i]
-                curr_idx += 1
+            count = self.split_num if i in split_set else 1
+            # Independent noise breaks sibling symmetry while preserving parent values.
+            children = last_emb[i:i+1].expand(count, -1)
+            new_emb_list.append(children + torch.randn_like(children) * 1e-3)
+            new_val_list.append(last_val[i:i+1].expand(count, -1, -1))
+            new_parent_map.extend([i] * count)
+            new_weight[curr_idx:curr_idx+count] = old_weight[i]
+            curr_idx += count
 
         self.parent_indices.append(new_parent_map)
         
